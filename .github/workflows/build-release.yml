@@ -82,8 +82,38 @@ jobs:
       - name: Get dependencies
         run: flutter pub get
 
-      - name: Build Windows
-        run: flutter build windows --release
+      - name: Clean build cache
+        run: flutter clean
+
+      - name: Build Windows (retry on failure)
+        shell: pwsh
+        run: |
+          $maxAttempts = 3
+          $attempt = 1
+
+          while ($attempt -le $maxAttempts) {
+            Write-Host "Build attempt $attempt of $maxAttempts"
+            flutter build windows --release
+
+            if ($LASTEXITCODE -eq 0) {
+              Write-Host "Build succeeded"
+              break
+            }
+
+            if ($attempt -lt $maxAttempts) {
+              Write-Host "Build failed, cleaning and retrying..."
+              flutter clean
+              flutter pub get
+              Start-Sleep -Seconds 5
+            }
+
+            $attempt++
+          }
+
+          if ($LASTEXITCODE -ne 0) {
+            Write-Error "Build failed after $maxAttempts attempts"
+            exit 1
+          }
 
       - name: Create Windows ZIP
         shell: pwsh
