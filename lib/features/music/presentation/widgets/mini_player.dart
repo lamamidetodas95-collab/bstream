@@ -1,6 +1,8 @@
 import 'dart:async';
+
 import 'player_lyrics_icon.dart';
 import 'player_panel.dart' show showDesktopPlaybackQueue;
+
 import 'dart:math' as math;
 import 'dart:ui';
 
@@ -397,9 +399,8 @@ class MiniPlayer extends ConsumerWidget {
           ? BoxDecoration(
               borderRadius: BorderRadius.circular(capsuleRadius),
               border: Border.all(
-                color: AppColors.downloadAccentFor(
-                  context,
-                ).withValues(alpha: isDark ? 0.22 : 0.18),
+                color: AppColors.downloadAccentFor(context)
+                    .withValues(alpha: isDark ? 0.22 : 0.18),
                 width: 0.5,
                 strokeAlign: BorderSide.strokeAlignInside,
               ),
@@ -497,9 +498,8 @@ class MiniPlayer extends ConsumerWidget {
                     child: CustomPaint(
                       key: const ValueKey('mini-player-accent-top-border'),
                       painter: _MiniAccentBorderPainter(
-                        color: AppColors.downloadAccentFor(
-                          context,
-                        ).withValues(alpha: 0.22),
+                        color: AppColors.downloadAccentFor(context)
+                            .withValues(alpha: 0.22),
                         cornerRadius: compactMobile ? 10 : 0,
                       ),
                     ),
@@ -1050,12 +1050,8 @@ class _MiniVolumeControl extends ConsumerWidget {
     final accent = AppColors.downloadAccentFor(context);
     final inactive = AppColors.menuInactiveSliderFor(context);
     final normalizedVolume = volume.clamp(0.0, 2.0).toDouble();
-    final increasedVolume = (normalizedVolume + 0.1)
-        .clamp(0.0, 2.0)
-        .toDouble();
-    final decreasedVolume = (normalizedVolume - 0.1)
-        .clamp(0.0, 2.0)
-        .toDouble();
+    final increasedVolume = (normalizedVolume + 0.1).clamp(0.0, 2.0).toDouble();
+    final decreasedVolume = (normalizedVolume - 0.1).clamp(0.0, 2.0).toDouble();
 
     void setVolume(double value) =>
         unawaited(ref.read(playerControllerProvider.notifier).setVolume(value));
@@ -1585,9 +1581,8 @@ class _MiniTimeText extends StatelessWidget {
         maxLines: 1,
         softWrap: false,
         textAlign: textAlign,
-        style: Theme.of(context).textTheme.labelMedium?.copyWith(
-          color: color ?? AppColors.contentSubtitleFor(context),
-        ),
+        style: Theme.of(context).textTheme.labelMedium
+            ?.copyWith(color: color ?? AppColors.contentSubtitleFor(context)),
       ),
     );
   }
@@ -1731,9 +1726,8 @@ class _MiniArtworkProgressRing extends ConsumerWidget {
           strokeWidth: 2,
           strokeCap: StrokeCap.round,
           color: AppColors.downloadAccentFor(context),
-          backgroundColor: AppColors.menuInactiveSliderFor(
-            context,
-          ).withValues(alpha: 0.55),
+          backgroundColor: AppColors.menuInactiveSliderFor(context)
+              .withValues(alpha: 0.55),
         ),
       ),
     );
