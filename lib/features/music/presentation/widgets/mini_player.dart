@@ -1049,12 +1049,12 @@ class _MiniVolumeControl extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final accent = AppColors.downloadAccentFor(context);
     final inactive = AppColors.menuInactiveSliderFor(context);
-    final normalizedVolume = volume.clamp(0.0, 1.0).toDouble();
-    final increasedVolume = (normalizedVolume + 0.05)
-        .clamp(0.0, 1.0)
+    final normalizedVolume = volume.clamp(0.0, 2.0).toDouble();
+    final increasedVolume = (normalizedVolume + 0.1)
+        .clamp(0.0, 2.0)
         .toDouble();
-    final decreasedVolume = (normalizedVolume - 0.05)
-        .clamp(0.0, 1.0)
+    final decreasedVolume = (normalizedVolume - 0.1)
+        .clamp(0.0, 2.0)
         .toDouble();
 
     void setVolume(double value) =>
@@ -1069,7 +1069,7 @@ class _MiniVolumeControl extends ConsumerWidget {
       value: percentage(normalizedVolume),
       increasedValue: percentage(increasedVolume),
       decreasedValue: percentage(decreasedVolume),
-      onIncrease: normalizedVolume < 1
+      onIncrease: normalizedVolume < 2
           ? () => setVolume(increasedVolume)
           : null,
       onDecrease: normalizedVolume > 0
@@ -1135,7 +1135,7 @@ class _MiniSliderControlState extends State<_MiniSliderControl> {
 
   @override
   Widget build(BuildContext context) {
-    final normalizedValue = widget.value.clamp(0.0, 1.0).toDouble();
+    final normalizedValue = widget.value.clamp(0.0, 2.0).toDouble();
     final enabled = widget.onChanged != null;
 
     return LayoutBuilder(
@@ -1144,7 +1144,7 @@ class _MiniSliderControlState extends State<_MiniSliderControl> {
         final height = constraints.maxHeight;
         final thumbRadius = _thumbDiameter / 2;
         final usableWidth = math.max(1.0, width - _thumbDiameter).toDouble();
-        final thumbLeft = usableWidth * normalizedValue;
+        final thumbLeft = usableWidth * (normalizedValue / 2.0);
         final trackTop = (height - widget.trackHeight) / 2;
         final thumbTop = (height - _thumbDiameter) / 2;
 
@@ -1152,8 +1152,8 @@ class _MiniSliderControlState extends State<_MiniSliderControl> {
           if (!enabled) {
             return;
           }
-          final value = ((dx - thumbRadius) / usableWidth)
-              .clamp(0.0, 1.0)
+          final value = ((dx - thumbRadius) / usableWidth * 2.0)
+              .clamp(0.0, 2.0)
               .toDouble();
           _lastInteractionValue = value;
           widget.onChanged!(value);
@@ -1180,12 +1180,12 @@ class _MiniSliderControlState extends State<_MiniSliderControl> {
           if (key == LogicalKeyboardKey.arrowLeft ||
               key == LogicalKeyboardKey.arrowDown) {
             nextValue = (normalizedValue - widget.keyboardStep)
-                .clamp(0.0, 1.0)
+                .clamp(0.0, 2.0)
                 .toDouble();
           } else if (key == LogicalKeyboardKey.arrowRight ||
               key == LogicalKeyboardKey.arrowUp) {
             nextValue = (normalizedValue + widget.keyboardStep)
-                .clamp(0.0, 1.0)
+                .clamp(0.0, 2.0)
                 .toDouble();
           }
           if (nextValue != null) {

@@ -2335,7 +2335,7 @@ class _AppleVolumeRow extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final foreground = AppColors.playbackControlForegroundFor(context);
     final inactive = foreground.withValues(alpha: 0.28);
-    final volume = snapshot.volume.clamp(0.0, 1.0).toDouble();
+    final volume = snapshot.volume.clamp(0.0, 2.0).toDouble();
 
     return SizedBox(
       key: const ValueKey('player-volume-control'),
@@ -2364,6 +2364,8 @@ class _AppleVolumeRow extends ConsumerWidget {
               child: Slider(
                 key: const ValueKey('apple-player-volume-slider'),
                 value: volume,
+                min: 0.0,
+                max: 2.0,
                 semanticFormatterCallback: (value) =>
                     '${strings.volume} ${(value * 100).round()}%',
                 onChanged: (value) => unawaited(

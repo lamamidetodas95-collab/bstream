@@ -150,7 +150,9 @@ class _DesktopAudioOutputMenuState
                   Expanded(
                     child: Slider(
                       key: const ValueKey('desktop-audio-output-volume'),
-                      value: (_dragVolume ?? snapshot.data!.volume).clamp(0, 1),
+                      value: (_dragVolume ?? snapshot.data!.volume).clamp(0, 2),
+                      min: 0.0,
+                      max: 2.0,
                       onChanged: _busy
                           ? null
                           : (value) => setState(() => _dragVolume = value),
