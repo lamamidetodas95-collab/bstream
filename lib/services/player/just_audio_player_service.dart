@@ -3000,7 +3000,7 @@ class JustAudioPlayerService
   @override
   Future<void> setVolume(double volume) async {
     final upgradeCancellation = _cancelSourceUpgradeForAction();
-    final normalized = volume.clamp(0, 1).toDouble();
+    final normalized = volume.clamp(0, 2).toDouble();
     _masterVolume = normalized;
     _emit(_snapshot.copyWith(volume: normalized));
     await upgradeCancellation;
